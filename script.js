@@ -13,19 +13,27 @@ let servicePercentPrice;
 let rollback = 68;
 
 //Блок объявления функций
-const isNumber = (num) => {
-  return !isNaN(parseFloat(num)) && isFinite(num);
+// Функция для получения числа от пользователя
+const getNumberInput = (message) => {
+  let input;
+  do {
+    input = prompt(message);
+    // Если пользователь нажал "Отмена" или ввод пустой
+    if (input === null) return null;
+    
+    // Убираем пробелы и пытаемся преобразовать в число
+    const trimmed = input.trim();
+    const num = Number(trimmed);
+    
+    // Если преобразование удалось и это конечное число - возвращаем
+    if (!isNaN(num) && isFinite(num)) return num;
+  } while (true);
 };
 
 const asking = function () {
   title = prompt("Как называется ваш проект?", "Калькулятор верстки");
   screens = prompt("Какие типы экранов нужно разработать?", "Простые, Сложные"); // "Простые, Сложные, Интерактивные"
-
-  do {
-    screenPrice = prompt("Сколько будет стоить данная работа?");
-  } while (!isNumber(screenPrice));
-  
-
+  screenPrice = getNumberInput("Сколько будет стоить данная работа?");
   adaptive = confirm("Нужен ли адаптив на сайте?");
 };
 
@@ -57,18 +65,14 @@ const getAllServicePrices = function () {
       service2 = prompt("Какой дополнительный тип услуги нужен?");
     }
 
-    do {
-      price = prompt("Сколько это будет стоить?");
-    } while (!isNumber(price));
-
-    sum += +price;
+    sum += getNumberInput("Сколько это будет стоить?");
   }
 
   return sum;
 };
 
 function getFullPrice() {
-  return +screenPrice + allServicePrices;
+  return screenPrice + allServicePrices;
 }
 
 function getTitle() {
