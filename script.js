@@ -1,16 +1,34 @@
 "use strict";
 //Блок объявления переменных
-let title = prompt("Как называется ваш проект?");
-let screens = prompt("Какие типы экранов нужно разработать?"); // "Простые, Сложные, Интерактивные"
-let screenPrice = Number(prompt("Сколько будет стоить данная работа?"));
+let title;
+let screens;
+let screenPrice;
+let adaptive;
+let service1;
+let service2;
+let screens_arr;
+let allServicePrices;
+let fullPrice;
+let servicePercentPrice;
 let rollback = 68;
-let adaptive = confirm("Нужен ли адаптив на сайте?");
-let service1 = prompt("Какой дополнительный тип услуги нужен?");
-let servicePrice1 = Number(prompt("Сколько это будет стоить?"));
-let service2 = prompt("Какой дополнительный тип услуги нужен?");
-let servicePrice2 = Number(prompt("Сколько это будет стоить?"));
 
 //Блок объявления функций
+const isNumber = (num) => {
+  return !isNaN(parseFloat(num)) && isFinite(num);
+};
+
+const asking = function () {
+  title = prompt("Как называется ваш проект?", "Калькулятор верстки");
+  screens = prompt("Какие типы экранов нужно разработать?", "Простые, Сложные"); // "Простые, Сложные, Интерактивные"
+
+  do {
+    screenPrice = prompt("Сколько будет стоить данная работа?");
+  } while (!isNumber(screenPrice));
+  
+
+  adaptive = confirm("Нужен ли адаптив на сайте?");
+};
+
 const showTypeOf = function (variable) {
   console.log(variable, typeof variable);
 };
@@ -27,15 +45,33 @@ const getRollbackMessage = function (price) {
   }
 };
 
-const getAllServicePrices = function (price1, price2) {
-  return price1 + price2;
+const getAllServicePrices = function () {
+  let sum = 0;
+
+  for (let i = 0; i < 2; i++) {
+    let price = 0;
+
+    if (i === 0) {
+      service1 = prompt("Какой дополнительный тип услуги нужен?");
+    } else if (i === 1) {
+      service2 = prompt("Какой дополнительный тип услуги нужен?");
+    }
+
+    do {
+      price = prompt("Сколько это будет стоить?");
+    } while (!isNumber(price));
+
+    sum += +price;
+  }
+
+  return sum;
 };
 
-function getFullPrice(screenPrice, allServicePrices) {
-  return screenPrice + allServicePrices;
+function getFullPrice() {
+  return +screenPrice + allServicePrices;
 }
 
-function getTitle(title) {
+function getTitle() {
   if (!title) {
     return "";
   } else {
@@ -45,20 +81,24 @@ function getTitle(title) {
 }
 
 function getServicePercentPrices() {
-  return Math.ceil(fullPrice - fullPrice * (rollback / 100),2);
+  return Math.ceil(fullPrice - fullPrice * (rollback / 100), 2);
 }
 
 //Блок бизнес-логики
-const screens_arr = screens ? screens.toLowerCase().split(", ") : [];
-const allServicePrices = getAllServicePrices(servicePrice1, servicePrice2);
-const fullPrice = getFullPrice(screenPrice, allServicePrices);
-const servicePercentPrice = getServicePercentPrices();
-title = getTitle(title)
+asking();
+screens_arr = screens ? screens.toLowerCase().split(", ") : [];
+allServicePrices = getAllServicePrices();
+fullPrice = getFullPrice();
+servicePercentPrice = getServicePercentPrices();
+title = getTitle();
 
 //Блок вывода
 showTypeOf(title);
 showTypeOf(screenPrice);
 showTypeOf(adaptive);
+
+console.log("allServicePrices", allServicePrices);
+
 console.log(screens_arr);
 console.log(getRollbackMessage(fullPrice));
 console.log(servicePercentPrice);
